@@ -12,3 +12,5 @@ tests
 Dockerfile
 compose.yaml
 docs
+.vercel
+.github

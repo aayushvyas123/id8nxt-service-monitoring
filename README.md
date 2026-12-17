@@ -1,5 +1,7 @@
 # ID8NXT service overview
 
+[![Tests and build](https://github.com/aayushvyas123/id8nxt-service-monitoring/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/aayushvyas123/id8nxt-service-monitoring/actions/workflows/ci.yml)
+
 Monitor reliability, latency and infrastructure spend across eight services from October 1–30, 2026.
 
 **Search slowed down on October 21.** Mean daily P95 rose from 244 ms to 876 ms and the error rate rose from 0.61% to 2.19% in the final ten days compared with the first twenty. Average daily traffic changed by just 0.6%.
