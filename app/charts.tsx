@@ -6,6 +6,7 @@ import {
   CartesianGrid,
   Line,
   LineChart,
+  ReferenceLine,
   ResponsiveContainer,
   Tooltip,
   XAxis,
@@ -93,6 +94,21 @@ export function Trend({
         fontSize={11}
         stroke="#647187"
       />
+      {data.incident && (
+        <ReferenceLine
+          x={data.incident.split}
+          stroke="#ce8a2e"
+          strokeDasharray="4 4"
+          label={{
+            value: "Oct " + Number(data.incident.split.slice(-2)),
+            position: "insideTopLeft",
+            fill: "#995400",
+            fontSize: 11,
+            fontWeight: 600,
+            offset: 7,
+          }}
+        />
+      )}
       <Tooltip
         labelFormatter={(v) => "October " + Number(String(v).slice(-2))}
         formatter={(v) =>

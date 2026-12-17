@@ -1,6 +1,12 @@
 # ID8NXT service overview
 
-An operational dashboard for 1–30 October 2026. Choose a service from the dropdown or the breakdown table. **View search** isolates the slowdown. **Data quality** shows the source observations behind the exclusions, regardless of the current filter.
+Monitor reliability, latency and infrastructure spend across eight services from October 1–30, 2026.
+
+**Search slowed down on October 21.** Mean daily P95 rose from 244 ms to 876 ms and the error rate rose from 0.61% to 2.19% in the final ten days compared with the first twenty. Average daily traffic changed by just 0.6%.
+
+![Service overview showing the October 21 search slowdown, error rate and latency charts, and all eight services ranked by error rate](docs/dashboard.jpg)
+
+Choose **View search** to isolate the slowdown. Select any service in the table to inspect its daily measurements. **Data quality** explains which observations were excluded and why.
 
 ## Quick start
 

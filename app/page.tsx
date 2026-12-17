@@ -168,7 +168,7 @@ function Dashboard({
           <h1 className="text-[29px] tracking-[-.04em] font-bold">
             Service overview
           </h1>
-          <div className="flex items-center flex-wrap gap-4">
+          <div className="flex items-center flex-wrap gap-3 max-sm:w-full justify-between">
             <span className="flex items-center gap-2 text-slate-600 text-[13px]">
               <Icon name="calendar" />
               Oct 1–30, 2026
@@ -201,18 +201,28 @@ function Dashboard({
             </div>
             <div className="flex-1 min-w-[190px]">
               <h2 className="text-[15px] text-amber-950">
-                Search performance deteriorated from Oct{" "}
-                {Number(incident.split.slice(-2))}
+                Search slowed down on Oct {Number(incident.split.slice(-2))}
               </h2>
-              <p className="text-[#79522b] text-[13px] mt-1">
-                In the last 10 days, mean daily P95 rose from{" "}
-                {ms(incident.baseline.meanP95)} to {ms(incident.recent.meanP95)}{" "}
-                and error rate rose from {pct(incident.baseline.errorRate, 2)}{" "}
-                to {pct(incident.recent.errorRate, 2)}.
+              <p className="text-[#79522b] text-[13px] mt-1 leading-6">
+                <span className="block sm:inline">Oct 1–20 vs. Oct 21–30</span>
+                <span className="inline-block sm:ml-4 mr-4">
+                  Mean daily P95{" "}
+                  <strong>
+                    {ms(incident.baseline.meanP95)} →{" "}
+                    {ms(incident.recent.meanP95)}
+                  </strong>
+                </span>
+                <span className="inline-block">
+                  Error rate{" "}
+                  <strong>
+                    {pct(incident.baseline.errorRate, 2)} →{" "}
+                    {pct(incident.recent.errorRate, 2)}
+                  </strong>
+                </span>
               </p>
             </div>
             <button
-              className="bg-white/80 flex items-center gap-2 text-amber-900 text-[13px] font-semibold px-3 py-2 rounded-lg border border-[#ebc783]"
+              className="max-sm:ml-8 bg-white/80 flex items-center gap-2 text-amber-900 text-[13px] font-semibold px-3 py-2 rounded-lg border border-[#ebc783]"
               onClick={() => select(meta.service ? "" : "search")}
             >
               {meta.service ? "All services" : "View search"}{" "}
@@ -232,7 +242,7 @@ function Dashboard({
           <>
             <div className="grid md:grid-cols-3 gap-4">
               {cards.map(([icon, label, value, caption, color, field]) => (
-                <section className="panel p-5 min-w-0" key={icon}>
+                <section className="panel p-4 lg:p-5 min-w-0" key={icon}>
                   <div className="flex items-center gap-2 text-[13px] text-slate-600 font-medium">
                     <span
                       className="rounded-lg p-1.5"
@@ -283,7 +293,7 @@ function Dashboard({
                   </thead>
                   <tbody>
                     {breakdown.map((r) => (
-                      <tr key={r.name} className="hover:bg-slate-50">
+                      <tr key={r.name} className="bg-white hover:bg-slate-50">
                         <td>
                           <button
                             className="text-teal-800 font-semibold hover:underline"
@@ -303,7 +313,29 @@ function Dashboard({
                         </td>
                         <td>{num(r.requests)}</td>
                         <td>{num(r.errors)}</td>
-                        <td className="font-semibold">{pct(r.errorRate)}</td>
+                        <td className="font-semibold">
+                          <div className="flex items-center justify-end gap-2">
+                            {!meta.service &&
+                              r.errorRate !== null &&
+                              !!breakdown[0].errorRate && (
+                                <span
+                                  aria-hidden
+                                  className="w-12 h-1.5 bg-teal-50 rounded-full overflow-hidden"
+                                >
+                                  <span
+                                    className="block h-full bg-teal-600 rounded-full"
+                                    style={{
+                                      width:
+                                        (100 * r.errorRate) /
+                                          breakdown[0].errorRate +
+                                        "%",
+                                    }}
+                                  />
+                                </span>
+                              )}
+                            <span className="w-14">{pct(r.errorRate)}</span>
+                          </div>
+                        </td>
                         <td>{ms(r.meanP95)}</td>
                         <td>{usd(r.spend)}</td>
                       </tr>
